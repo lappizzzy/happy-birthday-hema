@@ -57,6 +57,21 @@ input[type=text]{font:inherit;padding:13px 20px;border-radius:40px;border:1px so
 @keyframes fall{to{translate:60px 110vh;rotate:720deg}}
 @media(max-width:600px){section{padding-bottom:180px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;scroll-behavior:auto!important}.dust{display:none}}
+#candles{max-width:min(84%,500px);margin-inline:auto;display:flex;justify-content:center;align-items:flex-end;margin-top:22px;height:96px}
+#candles button{flex:1;max-width:30px;height:96px;position:relative;background:none;border:0;border-radius:0;box-shadow:none;padding:0;transform:none}
+#candles button:before{content:"";position:absolute;bottom:0;left:50%;translate:-50%;width:8px;height:58px;background:repeating-linear-gradient(45deg,#fff 0 5px,#BC6C64 5px 10px)}
+#candles button:after{content:"";position:absolute;bottom:60px;left:50%;translate:-50%;width:11px;height:19px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 50% 70%,#fff,#ffd166 45%,#f77f00);box-shadow:0 0 14px 4px #ffd166;animation:flame .25s infinite alternate}
+#candles button.off:after{display:none}
+#cake19{max-width:600px;margin:-2px auto 26px;filter:drop-shadow(0 14px 14px #966E6955)}
+.tier{position:relative;margin:0 auto;border-radius:12px 12px 16px 16px;display:grid;place-items:center;overflow:hidden;box-shadow:inset 22px 0 30px #0002,inset -22px 0 30px #0002,inset 0 -8px 0 #0002}
+.tier:before{content:"";position:absolute;left:0;right:0;top:0;height:42px;background:linear-gradient(#FFF6EF 0 18px,transparent 18px),radial-gradient(ellipse 11px 22px at 50% 16px,#FFF6EF 96%,transparent) 0 0/34px 100% repeat-x,radial-gradient(ellipse 9px 12px at 50% 17px,#FFF6EF 96%,transparent) 17px 0/34px 100% repeat-x}
+.tier:after{content:"";position:absolute;left:0;right:0;bottom:8px;height:14px;background:radial-gradient(circle,#FFF6EF 5px,transparent 6px) 0 0/18px 14px repeat-x}
+.tier b{font:700 1.7rem Fraunces,serif;color:#FFF6EF;margin-top:24px;margin-bottom:12px;text-shadow:0 2px 4px #0005}
+.t1{width:100%;height:100px;background:radial-gradient(circle,#FFE2CA 2px,transparent 3px) 0 0/29px 23px,linear-gradient(#cf8279,#BC6C64)}
+.t2{width:100%;height:96px;border-radius:0 0 16px 16px;margin-top:-4px;background:radial-gradient(circle,#FFF6EF 2px,transparent 3px) 9px 5px/31px 27px,linear-gradient(#a87f78,#966E69)}
+.t1{width:88%}
+.stand{width:108%;margin-left:-4%;height:16px;border-radius:50%/60%;background:linear-gradient(#fff,#FED1B5);border-bottom:4px solid #966E69}
+@keyframes flame{to{scale:1.15;rotate:4deg}}
 </style>
 </head>
 <body class="mini">
@@ -116,6 +131,9 @@ input[type=text]{font:inherit;padding:13px 20px;border-radius:40px;border:1px so
   <div class="glass wide"><h3>How well do you know me?</h3><p id="q"></p><div class="opts" id="opts"></div><p id="qmsg" aria-live="polite"></p></div>
   <div class="glass wide"><h3>Catch the hearts</h3><p id="score">Move with mouse, finger or arrow keys. 30 seconds.</p><div id="arena"><div id="basket"></div></div><button id="start">Start catching</button></div>
   <div class="glass wide"><h3>The compliment machine</h3><p id="comp" aria-live="polite">Fuel level: extremely full.</p><br><button id="compbtn">Compliment me</button></div>
+  <div class="glass wide"><h3>Blow out your candles</h3><p id="left" aria-live="polite"></p>
+    <div id="candles"></div><div id="cake19" aria-hidden="true"><div class="tier t1"></div><div class="tier t2"></div><div class="stand"></div></div>
+    <button id="mic">Blow using the mic</button> <button id="relight">Light them again</button></div>
   <div class="glass wide"><h3>Unlock your surprise</h3><p>I cost nothing, I take two people, and you can ask me for one any time. What am I?</p>
     <input type="text" id="ans" aria-label="Your answer"><button id="solve">Unlock</button><p id="secret" aria-live="polite"></p></div>
 </section>
@@ -211,6 +229,29 @@ $("start").onclick=()=>{let score=0,hearts=[],t0=performance.now(),last=t0,next=
 /* EDIT: compliments */
 const nice=["sundar baby, you make 'cute' look like a full-time job.","wifu, you're my favourite person.","rasgulli, sweetness level: illegal.","choli bhaturi, I'd choose you even when I'm hungry.","baby, your hug could fix most of my day.","wifey, you're stuck with my admiration.","You're allowed to be right today. Only today.","I like you. Also love you. Very inconvenient."];
 $("compbtn").onclick=()=>{let t;do t=pick(nice);while(t==$("comp").textContent);$("comp").textContent=t};
+
+/* 19 candles */
+let lit=19,micOn=false;
+const count=()=>$("left").textContent=lit?`${lit} of 19 still lit. Tap a flame or blow, baby.`:"All 19 out. Make a wish, wifu!";
+function snuff(c){if(c.classList.contains("off"))return;c.classList.add("off");lit--;count();if(!lit)confetti()}
+for(let i=0;i<19;i++){const c=document.createElement("button");c.setAttribute("aria-label","Candle "+(i+1));c.onclick=()=>snuff(c);$("candles").append(c)}
+$("relight").onclick=()=>{[...$("candles").children].forEach(c=>c.classList.remove("off"));lit=19;count()};
+$("mic").onclick=async()=>{
+  if(micOn)return;
+  let stream;
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:false}})}
+  catch{$("left").textContent="Mic not available. Tap the flames instead.";return}
+  micOn=true;const resume=!song.paused;song.pause();
+  $("mic").textContent="Blow now!";
+  const ac=new AudioContext(),an=ac.createAnalyser(),data=new Uint8Array(an.fftSize);
+  ac.createMediaStreamSource(stream).connect(an);await ac.resume();
+  const t0=Date.now(),timer=setInterval(()=>{
+    an.getByteTimeDomainData(data);
+    const loud=Math.sqrt(data.reduce((a,v)=>a+(v-128)**2,0)/data.length);
+    if(loud>18)[...$("candles").querySelectorAll("button:not(.off)")].slice(0,2).forEach(snuff);
+    if(!lit||Date.now()-t0>10000){clearInterval(timer);stream.getTracks().forEach(t=>t.stop());ac.close();micOn=false;$("mic").textContent="Blow using the mic";if(resume)play()}
+  },100)};
+count();
 
 /* Riddle */
 function solve(){const ok=/\bhug/i.test($("ans").value);
