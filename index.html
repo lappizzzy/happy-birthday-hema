@@ -1,308 +1,236 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday Baby</title>
-  <style>
-    :root {
-      --bg-top: #3a1222;
-      --bg-bottom: #14060c;
-      --card-bg: rgba(74, 24, 44, 0.55);
-      --accent: #f4a28c;
-      --gold: #f6bd60;
-      --cream: #fff5f2;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: radial-gradient(circle at top, var(--bg-top), var(--bg-bottom) 80%);
-      color: var(--cream);
-      min-height: 100vh;
-      overflow-x: hidden;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-    }
-    canvas {
-      position: fixed;
-      top: 0; left: 0; width: 100%; height: 100%;
-      pointer-events: none;
-      z-index: 1;
-    }
-    #lock-screen {
-      position: relative;
-      z-index: 3;
-      background: var(--card-bg);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(244, 162, 140, 0.35);
-      padding: 40px 28px;
-      border-radius: 24px;
-      text-align: center;
-      max-width: 400px;
-      width: 100%;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
-    }
-    #lock-screen h1 {
-      font-family: Georgia, serif;
-      font-size: 1.9rem;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-    #lock-screen p { font-size: 0.95rem; opacity: 0.9; margin-bottom: 20px; }
-    input[type="text"] {
-      width: 100%;
-      padding: 14px;
-      border-radius: 14px;
-      border: 2px solid rgba(244, 162, 140, 0.35);
-      background: rgba(20, 6, 12, 0.6);
-      color: var(--cream);
-      font-size: 1.1rem;
-      text-align: center;
-      outline: none;
-      margin-bottom: 16px;
-    }
-    input[type="text"]:focus { border-color: var(--gold); }
-    .btn {
-      background: linear-gradient(135deg, #e07a5f, #b5485d);
-      color: var(--cream);
-      border: 1px solid rgba(246, 189, 96, 0.4);
-      padding: 13px 28px;
-      border-radius: 50px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
-    }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 25px rgba(224, 122, 95, 0.45); }
-    .btn:active { transform: scale(0.96); }
-    #error-msg { color: var(--gold); font-size: 0.9rem; margin-top: 12px; min-height: 20px; }
-    #main-content {
-      display: none;
-      position: relative;
-      z-index: 3;
-      max-width: 620px;
-      width: 100%;
-      flex-direction: column;
-      gap: 26px;
-      padding: 20px 0 60px;
-    }
-    .card {
-      background: var(--card-bg);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(244, 162, 140, 0.28);
-      border-radius: 24px;
-      padding: 32px 24px;
-      text-align: center;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
-    }
-    .hero-title {
-      font-family: Georgia, serif;
-      font-size: 2.4rem;
-      color: var(--gold);
-      margin-bottom: 8px;
-    }
-    .subtitle { font-size: 1.05rem; color: #f7cad0; }
-    .cake-container {
-      margin: 35px auto 20px;
-      position: relative;
-      width: 180px;
-      height: 150px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-    }
-    .candle {
-      width: 14px;
-      height: 45px;
-      background: repeating-linear-gradient(45deg, #fff5f2, #fff5f2 6px, #e07a5f 6px, #e07a5f 12px);
-      border-radius: 4px 4px 0 0;
-      position: relative;
-      z-index: 3;
-    }
-    .flame {
-      width: 18px;
-      height: 26px;
-      background: radial-gradient(circle at 50% 80%, #fff, #ffd166 50%, #f77f00 90%);
-      border-radius: 50% 50% 35% 35%;
-      position: absolute;
-      top: -28px;
-      left: -2px;
-      box-shadow: 0 0 20px #ffd166, 0 0 40px #f77f00;
-      animation: flicker 0.15s infinite alternate;
-      transition: opacity 0.4s ease, transform 0.4s ease;
-    }
-    .flame.out { opacity: 0; transform: scale(0); }
-    .cake-top {
-      width: 140px;
-      height: 45px;
-      background: #c95d63;
-      border-radius: 16px 16px 4px 4px;
-      position: relative;
-      box-shadow: inset 0 -6px 0 #a33b42;
-    }
-    .frosting {
-      position: absolute;
-      top: 0;
-      width: 100%;
-      height: 16px;
-      background: #fff5f2;
-      border-radius: 16px 16px 10px 10px;
-    }
-    .cake-bottom {
-      width: 175px;
-      height: 55px;
-      background: #e07a5f;
-      border-radius: 12px 12px 18px 18px;
-      box-shadow: inset 0 -8px 0 #b5485d, 0 10px 20px rgba(0,0,0,0.5);
-    }
-    #wish-reveal {
-      display: none;
-      margin-top: 22px;
-      padding: 18px;
-      background: rgba(244, 162, 140, 0.15);
-      border-radius: 16px;
-      border: 1px dashed var(--accent);
-      line-height: 1.65;
-      font-size: 1.05rem;
-    }
-    .section-title {
-      font-family: Georgia, serif;
-      font-size: 1.6rem;
-      color: var(--gold);
-      margin-bottom: 10px;
-    }
-    .hug-box { display: flex; flex-direction: column; align-items: center; gap: 14px; }
-    .hug-counter { font-size: 1.15rem; color: #f7cad0; font-weight: 700; }
-    .css-heart {
-      position: fixed;
-      width: 18px;
-      height: 18px;
-      background: #f4a28c;
-      transform: rotate(-45deg);
-      pointer-events: none;
-      animation: floatUp 2.2s ease-out forwards;
-      z-index: 99;
-      box-shadow: 0 0 12px rgba(244, 162, 140, 0.9);
-    }
-    .css-heart::before, .css-heart::after {
-      content: "";
-      position: absolute;
-      width: 18px;
-      height: 18px;
-      background: #f4a28c;
-      border-radius: 50%;
-    }
-    .css-heart::before { top: -9px; left: 0; }
-    .css-heart::after { top: 0; left: 9px; }
-    @keyframes flicker { 0% { transform: scale(1) rotate(-2deg); } 100% { transform: scale(1.08) rotate(2deg); } }
-    @keyframes floatUp { 0% { opacity: 1; transform: translateY(0) rotate(-45deg) scale(0.8); } 100% { opacity: 0; transform: translateY(-180px) rotate(-45deg) scale(1.4); } }
-    @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
-    .shake { animation: shake 0.3s ease; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Birthday, wifu</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#4f302d;--gold:#BC6C64;--rose:#BC6C64;--glass:linear-gradient(135deg,#ffffffb3,#FFE2CA66 45%,#ffffff80)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font:17px/1.65 Manrope,sans-serif;color:var(--ink);background:#F9EAE5;overflow-x:hidden}
+.orb{position:fixed;width:55vmax;height:55vmax;border-radius:50%;filter:blur(90px);opacity:.5;z-index:-1;animation:drift 16s ease-in-out infinite alternate}
+#o1{background:#FFBDA6;top:-20vmax;left:-15vmax}#o2{background:#FED1B5;bottom:-25vmax;right:-15vmax;animation-delay:-7s}#o3{background:#BC6C64;top:35%;left:45%;width:30vmax;height:30vmax}
+.dust{position:fixed;bottom:-20px;width:6px;height:6px;border-radius:50%;background:#BC6C6466;z-index:-1;animation:rise linear infinite}
+h1,h2,h3{font-family:Fraunces,serif;line-height:1.1}
+h1{font-size:clamp(3rem,10vw,8rem)}h2{font-size:clamp(2.2rem,6vw,4.5rem)}h3{font-size:1.5rem}
+em{color:var(--gold)}
+section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:28px;padding:90px 6vw}
+.glass{background:var(--glass);border:1px solid #966E6944;border-radius:34px;backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);box-shadow:inset 0 1px 1px #fff7,0 24px 60px #966E6933;padding:clamp(22px,4vw,48px)}
+.wide{width:min(900px,100%)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:22px;width:min(1100px,100%)}
+button,.btn{font:700 1rem Manrope,sans-serif;color:var(--ink);background:var(--glass);border:1px solid #966E69;border-radius:50px;padding:14px 28px;cursor:pointer;box-shadow:inset 0 1px 1px #fff8,0 8px 24px #966E6933;transition:.25s;text-decoration:none}
+button:hover,.btn:hover{transform:translateY(-3px);background:#FFBDA6}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+#intro{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 30%,#FFE2CA,#F9EAE5 60%,#FFBDA6);overflow:auto;padding-bottom:260px;min-height:0;justify-content:safe center;transition:opacity .8s,visibility .8s}
+#intro.gone{opacity:0;visibility:hidden}
+#intro h1{animation:up 1.4s both}
+nav{position:fixed;top:10px;left:50%;translate:-50%;z-index:10;display:flex;gap:4px;padding:6px;border-radius:40px;max-width:96vw;overflow-x:auto;white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;font-size:.85rem;padding:6px 13px;border-radius:30px}nav a:hover{background:#fff2}
+.nick{cursor:pointer;transition:.3s;min-height:220px}.nick:hover{transform:translateY(-8px) rotate(-1.5deg)}.nick.wig{animation:wig .6s}
+details{text-align:left;padding:22px 28px}summary{cursor:pointer;font:700 1.2rem Fraunces,serif}details p{margin-top:12px;animation:up .5s}
+#arena{position:relative;height:340px;overflow:hidden;border-radius:22px;background:#FFE2CA;touch-action:none;margin:16px 0}
+.h{position:absolute;font-size:34px;color:var(--rose);line-height:1}
+#basket{position:absolute;bottom:8px;left:50%;translate:-50%;width:90px;height:34px;border-radius:8px 8px 45px 45px;background:var(--gold)}
+.opts{display:grid;gap:10px;margin-top:18px}
+input[type=text]{font:inherit;padding:13px 20px;border-radius:40px;border:1px solid #966E69;background:#fff9;color:var(--ink);max-width:100%;margin:12px 6px}
+#typed{white-space:pre-wrap;text-align:left;font:400 clamp(1.15rem,2.2vw,1.5rem)/1.8 Fraunces,serif;min-height:24em}
+#player{position:fixed;right:14px;bottom:14px;z-index:30;width:min(340px,calc(100vw - 28px));padding:14px;border-radius:26px}
+.row{display:flex;align-items:center;gap:11px}
+#disc{width:58px;height:58px;flex:none;border-radius:50%;background:radial-gradient(circle,#FFE2CA 0 20%,transparent 21%),repeating-radial-gradient(#966E69 0 3px,#BC6C64 3px 5px);background-size:cover;border:3px solid #966E69;animation:spin 6s linear infinite paused}
+.playing #disc{animation-play-state:running}
+.bars{display:flex;gap:3px;height:20px;align-items:flex-end}.bars i{width:3px;height:4px;background:#BC6C64}
+.playing .bars i{animation:bar .7s ease-in-out infinite alternate}.bars i:nth-child(2){animation-delay:-.4s!important}.bars i:nth-child(3){animation-delay:-.2s!important}
+#player button{padding:8px 14px;font-size:.85rem}
+#more{max-height:260px;overflow:hidden;transition:max-height .5s}.mini #more{max-height:0}
+#seek{width:100%;accent-color:#BC6C64;margin-top:8px}
+#status,#player small{font-size:.75rem;display:block}
+.bit{position:fixed;top:-20px;width:9px;height:15px;z-index:40;pointer-events:none;animation:fall 3.2s ease-in forwards}
+@keyframes drift{to{translate:12vw 8vh;scale:1.2}}
+@keyframes rise{to{translate:40px -110vh}}
+@keyframes up{from{opacity:0;translate:0 30px;filter:blur(8px)}}
+@keyframes wig{25%{rotate:-6deg}75%{rotate:6deg}}
+@keyframes spin{to{rotate:360deg}}
+@keyframes bar{to{height:20px}}
+@keyframes fall{to{translate:60px 110vh;rotate:720deg}}
+@media(max-width:600px){section{padding-bottom:180px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;scroll-behavior:auto!important}.dust{display:none}}
+</style>
 </head>
-<body>
-  <canvas id="fxCanvas"></canvas>
+<body class="mini">
+<div class="orb" id="o1"></div><div class="orb" id="o2"></div><div class="orb" id="o3"></div>
 
-  <div id="lock-screen">
-    <h1>Private Page for Baby</h1>
-    <p>Only for baby. Enter what I call you to unlock:</p>
-    <input type="text" id="passcode" placeholder="Hint: baby or wifu..." autocomplete="off" />
-    <br>
-    <button type="button" class="btn" id="unlock-btn">Unlock Surprise</button>
-    <div id="error-msg"></div>
+<section id="intro">
+  <p>Warning: an unreasonable amount of effort ahead. You are allowed to be a little annoyed.</p>
+  <h1>Hey, <em>wifu.</em></h1>
+  <p>Every little moment needs a soundtrack. Here's ours. ♡</p>
+  <button id="enter">Open your birthday surprise</button>
+</section>
+
+<nav class="glass">
+  <a href="#birthday">Birthday</a><a href="#sorry">Confession</a><a href="#names">Names</a><a href="#why">Reasons</a><a href="#games">Games</a><a href="#letter">Letter</a>
+</nav>
+
+<main>
+<section id="birthday">
+  <p>Today belongs to my sundar baby</p>
+  <h1 id="title">Happy <em>Birthday</em>,<br>wifey</h1>
+  <!-- EDIT: birthday message -->
+  <div class="glass wide"><h3>For my wifu</h3><p>You get the whole day, the biggest slice and the right to be dramatic. I get to spoil you.</p></div>
+  <button id="party">More confetti</button>
+</section>
+
+<section id="sorry">
+  <h2>A little <em>confession</em></h2>
+  <!-- EDIT: confession -->
+  <div class="glass wide">
+    <p>I know I annoy you sometimes. I know I can be a handful, and sometimes I do things without thinking.</p><br>
+    <p>I never mean to hurt you. When I do, I want to hear it, own it and do better.</p><br>
+    <p>Even in the middle of our silliest argument, I love you. I don't need us to be perfect. I want us to keep caring, learning, laughing and choosing each other, and I want to keep learning how to love you better.</p>
   </div>
+</section>
 
-  <div id="main-content">
-    <div class="card">
-      <div class="hero-title">Happy Birthday, Hema!</div>
-      <p class="subtitle">To baby, wifu, and my favorite person to hug.</p>
+<section id="names">
+  <h2>The nickname <em>museum</em></h2>
+  <p>Please do not touch the exhibits. (Touch them.)</p>
+  <div class="grid" id="museum"></div>
+</section>
 
-      <div class="cake-container">
-        <div class="candle"><div class="flame" id="flame"></div></div>
-        <div class="cake-top"><div class="frosting"></div></div>
-        <div class="cake-bottom"></div>
-      </div>
-
-      <button type="button" class="btn" id="blow-btn">Make a Wish and Blow Out Candle</button>
-
-      <div id="wish-reveal">
-        <strong>Happy Birthday, baby!</strong><br><br>
-        Baby, I made this little corner of the internet just for you because you deserve the world. Every single hug with you makes everything better, and I am so lucky to have you, wifu. Wishing you the happiest birthday, baby, filled with endless smiles, warm hugs, and all your favorite things.
-      </div>
-    </div>
-
-    <div class="card hug-box">
-      <div class="section-title">Unlimited Hug Machine for Baby</div>
-      <p>Since I want to hug you forever, baby, tap below whenever you need a tight squeeze:</p>
-      <button type="button" class="btn" id="hug-btn">Send a Tight Hug to Baby</button>
-      <div class="hug-counter" id="hug-count">Hugs sent today: 0</div>
-    </div>
+<section id="why">
+  <h2>Little reasons you're <em>special</em></h2>
+  <!-- EDIT: make these about her -->
+  <div class="grid">
+    <details class="glass"><summary>You put up with me</summary><p>This deserves a medal. You are getting a website.</p></details>
+    <details class="glass"><summary>Your hugs</summary><p>Very good. I would like more of them, preferably now.</p></details>
+    <details class="glass"><summary>You're you</summary><p>Nobody else could do the job, and I am not taking applications.</p></details>
+    <details class="glass"><summary>You make ordinary better</summary><p>Even doing nothing is nicer when it is nothing with you.</p></details>
+    <details class="glass"><summary>You're worth learning</summary><p>I don't have you all figured out. I like that I get to keep trying.</p></details>
+    <details class="glass"><summary>Secret reason</summary><p>You're my baby. That's it. That's the reason.</p></details>
   </div>
+</section>
 
-  <script>
-    const canvas = document.getElementById("fxCanvas");
-    const ctx = canvas.getContext("2d");
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    window.addEventListener("resize", resizeCanvas);
-    resizeCanvas();
+<section id="games">
+  <h2>Play, <em>rasgulli</em></h2>
+  <div class="glass wide"><h3>How well do you know me?</h3><p id="q"></p><div class="opts" id="opts"></div><p id="qmsg" aria-live="polite"></p></div>
+  <div class="glass wide"><h3>Catch the hearts</h3><p id="score">Move with mouse, finger or arrow keys. 30 seconds.</p><div id="arena"><div id="basket"></div></div><button id="start">Start catching</button></div>
+  <div class="glass wide"><h3>The compliment machine</h3><p id="comp" aria-live="polite">Fuel level: extremely full.</p><br><button id="compbtn">Compliment me</button></div>
+  <div class="glass wide"><h3>Unlock your surprise</h3><p>I cost nothing, I take two people, and you can ask me for one any time. What am I?</p>
+    <input type="text" id="ans" aria-label="Your answer"><button id="solve">Unlock</button><p id="secret" aria-live="polite"></p></div>
+</section>
 
-    const stars = Array.from({ length: 60 }, () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      r: Math.random() * 1.8 + 0.5,
-      a: Math.random()
-    }));
+<section id="letter">
+  <h2>One last <em>thing</em></h2>
+  <div class="glass wide"><p id="typed"></p></div>
+  <a class="btn" href="#birthday">Back to the top</a>
+</section>
+</main>
 
-    let confettiPieces = [];
-    function fireConfetti() {
-      const colors = ["#f4a28c", "#f6bd60", "#f7cad0", "#e07a5f", "#ffffff"];
-      for (let i = 0; i < 90; i++) {
-        confettiPieces.push({
-          x: canvas.width / 2,
-          y: canvas.height * 0.55,
-          vx: (Math.random() - 0.5) * 14,
-          vy: (Math.random() - 1) * 14 - 2,
-          size: Math.random() * 7 + 4,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          life: 120
-        });
-      }
-    }
+<!-- Music player: keep Lovers_Rock.mp3 in the same folder as this file -->
+<aside id="player" class="glass">
+  <div class="row">
+    <div id="disc"></div>
+    <div style="flex:1"><small>our song ♡</small><b>Lovers Rock</b><small>TV Girl</small></div>
+    <div class="bars"><i></i><i></i><i></i></div>
+    <button id="play">Play</button>
+  </div>
+  <span id="status" aria-live="polite">Ready when you are.</span>
+  <button id="toggle" aria-expanded="false">Open player</button>
+  <div id="more">
+    <input type="range" id="seek" min="0" max="100" value="0" aria-label="Song position">
+    <small id="time">0:00</small>
+    <small>Volume</small><input type="range" id="vol" min="0" max="1" step="0.05" value="0.7" aria-label="Volume">
+  </div>
+  <audio id="song" src="Lovers_Rock.mp3" loop preload="auto"></audio>
+</aside>
 
-    function animate() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      stars.forEach(s => {
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(255, 225, 220, " + s.a + ")";
-        ctx.fill();
-        s.a += (Math.random() - 0.5) * 0.03;
-        if (s.a < 0.1) s.a = 0.1;
-        if (s.a > 0.9) s.a = 0.9;
-      });
-      confettiPieces.forEach(p => {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.35;
-        p.life--;
-        ctx.fillStyle = p.color;
-        ctx.fillRect(p.x, p.y, p.size, p.size * 0.6);
-      });
-      confettiPieces = confettiPieces.filter(p => p.life > 0);
-      requestAnimationFrame(animate);
-    }
-    animate();
+<script>
+const $=id=>document.getElementById(id), pick=a=>a[Math.random()*a.length|0];
 
-    const passInput = document.getElementById("passcode");
-    const unlockBtn = document.getElementById("unlock-btn");
+/* Music */
+const song=$("song");song.volume=.7;
+function expand(open){document.body.classList.toggle("mini",!open);$("toggle").textContent=open?"Hide player":"Open player";$("toggle").setAttribute("aria-expanded",open)}
+$("toggle").onclick=()=>expand(document.body.classList.contains("mini"));
+const fail=()=>$("status").textContent="Can't find the song. Upload Lovers_Rock.mp3 next to index.html.";
+function play(){song.play().catch(e=>{if(e.name=="NotAllowedError")$("status").textContent="Tap Play to start our song.";else fail()})}
+function state(on){document.body.classList.toggle("playing",on);$("play").textContent=on?"Pause":"Play";$("status").textContent=on?"Playing":"Paused"}
+song.onplaying=()=>state(true);song.onpause=()=>state(false);song.onerror=fail;
+song.onwaiting=()=>{document.body.classList.remove("playing");$("status").textContent="Loading..."};
+$("play").onclick=()=>song.paused?play():song.pause();
+const clock=t=>`${t/60|0}:${String(t%60|0).padStart(2,"0")}`;
+song.ontimeupdate=()=>{if(!song.duration)return;$("seek").value=song.currentTime/song.duration*100;$("time").textContent=clock(song.currentTime)+" / "+clock(song.duration)};
+$("seek").oninput=e=>{if(song.duration)song.currentTime=e.target.value/100*song.duration};
+$("vol").oninput=e=>song.volume=e.target.value;
 
-    function checkPasscode() {
-      const val = passInput.value.trim().toLowerCase();
-      if (val === "wifu" || val === "baby" || val === "hema") {
+/* Decoration */
+function confetti(){for(let i=0;i<110;i++){const b=document.createElement("i");b.className="bit";b.style.cssText=`left:${Math.random()*100}vw;background:${pick(["#BC6C64","#FFBDA6","#FED1B5","#966E69"])};animation-delay:${Math.random()}s`;document.body.append(b);setTimeout(()=>b.remove(),4500)}}
+for(let i=0;i<25;i++){const d=document.createElement("i");d.className="dust";d.style.cssText=`left:${Math.random()*100}vw;animation-duration:${12+Math.random()*18}s;animation-delay:-${Math.random()*20}s`;document.body.append(d)}
+addEventListener("scroll",()=>$("o3").style.transform=`translateY(${-scrollY*.08}px)`,{passive:true});
+document.body.style.overflow="hidden";
+$("enter").onclick=()=>{$("intro").classList.add("gone");document.body.style.overflow="";confetti();play()};
+$("party").onclick=confetti;
+let taps=0;$("title").onclick=()=>{if(++taps==5){confetti();$("title").innerHTML="Stop poking me,<br><em>choli bhaturi</em>"}};
+
+/* EDIT: nickname descriptions */
+[["wifu","The official title. Comes with unlimited clinginess from me."],
+["wifey","For when I'm being extra sweet, or need a favour."],
+["sundar baby","Used on sight. Scientifically accurate."],
+["baby","The classic. Works for hello, sorry and please don't be mad."],
+["choli bhaturi","Warm, a little extra and impossible to resist."],
+["rasgulli","Sweet, soft and absolutely not for sharing."]].forEach(([n,t])=>{
+  const c=document.createElement("div");c.className="glass nick";c.tabIndex=0;c.innerHTML=`<h3>${n}</h3><p>${t}</p>`;
+  c.onclick=c.onkeydown=()=>{c.classList.remove("wig");void c.offsetWidth;c.classList.add("wig")};$("museum").append(c)});
+
+/* EDIT: quiz. [question, options, index of right answer] */
+const quiz=[["What is my favourite hobby?",["Sleeping","Hugging you","Being normal"],1],
+["When you're mad at me, I should...",["Vanish","Argue louder","Listen, say sorry properly and do better"],2],
+["How many nicknames is too many?",["No such thing","One","Two"],0],
+["What do I want right now?",["A spreadsheet","A hug from you","Silence"],1]];
+let n=0;
+function ask(){const [q,o,a]=quiz[n];$("q").textContent=q;$("opts").innerHTML="";o.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>{
+  if(i!=a){$("qmsg").textContent="Wrong, baby. Try again.";return}
+  $("qmsg").textContent="Correct.";if(++n<quiz.length)ask();else{$("q").textContent="Full marks. You know me too well.";$("opts").innerHTML="";confetti()}};$("opts").append(b)})}
+ask();
+
+/* Catch the hearts */
+let x=50,run=false;const ar=$("arena");
+const move=v=>{x=Math.max(8,Math.min(92,v));$("basket").style.left=x+"%"};
+ar.onpointermove=ar.onpointerdown=e=>{const r=ar.getBoundingClientRect();move((e.clientX-r.left)/r.width*100)};
+addEventListener("keydown",e=>{if(run&&e.key.startsWith("Arrow")&&/Left|Right/.test(e.key)){e.preventDefault();move(x+(e.key=="ArrowLeft"?-8:8))}});
+$("start").onclick=()=>{let score=0,hearts=[],t0=performance.now(),last=t0,next=t0;run=true;$("start").hidden=true;
+  (function step(now){const dt=Math.min(now-last,50);last=now;
+    if(now>next){const h=document.createElement("div");h.className="h";h.textContent="\u2665\uFE0E";const hx=8+Math.random()*84;h.style.left=`calc(${hx}% - 14px)`;ar.append(h);hearts.push({h,x:hx,y:-30});next=now+650}
+    hearts=hearts.filter(p=>{p.y+=dt*.16;p.h.style.top=p.y+"px";
+      if(p.y>270&&p.y<320&&Math.abs(p.x-x)*ar.clientWidth/100<55){score++;p.h.remove();return false}
+      if(p.y>340){p.h.remove();return false}return true});
+    const left=Math.ceil(30-(now-t0)/1000);$("score").textContent=`Caught ${score}. ${Math.max(left,0)}s left.`;
+    if(left>0)requestAnimationFrame(step);else{run=false;hearts.forEach(p=>p.h.remove());$("score").textContent=`You caught ${score} hearts. You already had mine.`;$("start").hidden=false;$("start").textContent="Play again"}
+  })(t0)};
+
+/* EDIT: compliments */
+const nice=["sundar baby, you make 'cute' look like a full-time job.","wifu, you're my favourite person.","rasgulli, sweetness level: illegal.","choli bhaturi, I'd choose you even when I'm hungry.","baby, your hug could fix most of my day.","wifey, you're stuck with my admiration.","You're allowed to be right today. Only today.","I like you. Also love you. Very inconvenient."];
+$("compbtn").onclick=()=>{let t;do t=pick(nice);while(t==$("comp").textContent);$("comp").textContent=t};
+
+/* Riddle */
+function solve(){const ok=/\bhug/i.test($("ans").value);
+  $("secret").textContent=ok?"Unlocked: one real, extra tight hug, redeemable any time. Baby, thank you for being mine. Happy birthday.":"Not quite. Hint: arms are involved.";if(ok)confetti()}
+$("solve").onclick=solve;$("ans").onkeydown=e=>{if(e.key=="Enter")solve()};
+
+/* EDIT: final letter */
+const letter=`Baby,
+
+I wanted to make you something that says what I don't always say properly.
+
+What I can promise is smaller and real. I'll listen when something hurts. I'll say sorry without adding "but". I'll keep learning you, even the parts I get wrong the first time.
+
+You don't have to be perfect with me, and I won't pretend to be. On the easy days and the grumpy ones, I'd still pick you.
+
+Happy birthday, wifu. Now come here.
+
+Yours, always`;
+const io=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;io.disconnect();let i=0;const t=setInterval(()=>{$("typed").textContent=letter.slice(0,++i);if(i>=letter.length)clearInterval(t)},35)},{threshold:.25});
+io.observe($("letter").querySelector(".glass"));
+</script>
+</body>
+</html>
