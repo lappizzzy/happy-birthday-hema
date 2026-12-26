@@ -7,249 +7,48 @@
   <link href="https://googleapis.com" rel="stylesheet">
   <script src="https://jsdelivr.net"></script>
   <style>
-    /* hand-coded for baby */
-    :root {
-      --bg-dark: #180f09;
-      --card-bg: rgba(62, 39, 26, 0.45);
-      --caramel: #d4a373;
-      --gold: #e9c46a;
-      --cream: #fdf6ee;
-    }
+    :root { --bg-dark: #180f09; --card-bg: rgba(62, 39, 26, 0.45); --caramel: #d4a373; --gold: #e9c46a; --cream: #fdf6ee; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Quicksand', sans-serif;
-      background: radial-gradient(circle at top, #3b2316, var(--bg-dark) 78%);
-      color: var(--cream);
-      min-height: 100vh;
-      overflow-x: hidden;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-    }
-    .stars {
-      position: fixed;
-      top: 0; left: 0; width: 100%; height: 100%;
-      pointer-events: none;
-      z-index: 0;
-    }
-    #lock-screen {
-      position: relative;
-      z-index: 2;
-      background: var(--card-bg);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(212, 163, 115, 0.35);
-      padding: 40px 30px;
-      border-radius: 24px;
-      text-align: center;
-      max-width: 400px;
-      width: 100%;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-      animation: fadeIn 0.8s ease;
-    }
-    #lock-screen h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.9rem;
-      color: var(--caramel);
-      margin-bottom: 10px;
-    }
-    #lock-screen p {
-      font-size: 0.95rem;
-      opacity: 0.88;
-      margin-bottom: 20px;
-    }
-    input[type="text"] {
-      width: 100%;
-      padding: 14px;
-      border-radius: 14px;
-      border: 2px solid rgba(212, 163, 115, 0.3);
-      background: rgba(20, 11, 6, 0.55);
-      color: var(--cream);
-      font-size: 1.1rem;
-      text-align: center;
-      outline: none;
-      margin-bottom: 15px;
-      font-family: 'Quicksand', sans-serif;
-    }
+    body { font-family: 'Quicksand', sans-serif; background: radial-gradient(circle at top, #3b2316, var(--bg-dark) 78%); color: var(--cream); min-height: 100vh; overflow-x: hidden; display: flex; justify-content: center; align-items: center; padding: 20px; }
+    .stars { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+    #lock-screen { position: relative; z-index: 2; background: var(--card-bg); backdrop-filter: blur(12px); border: 1px solid rgba(212, 163, 115, 0.35); padding: 40px 30px; border-radius: 24px; text-align: center; max-width: 400px; width: 100%; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6); animation: fadeIn 0.8s ease; }
+    #lock-screen h1 { font-family: 'Playfair Display', serif; font-size: 1.9rem; color: var(--caramel); margin-bottom: 10px; }
+    #lock-screen p { font-size: 0.95rem; opacity: 0.88; margin-bottom: 20px; }
+    input[type="text"] { width: 100%; padding: 14px; border-radius: 14px; border: 2px solid rgba(212, 163, 115, 0.3); background: rgba(20, 11, 6, 0.55); color: var(--cream); font-size: 1.1rem; text-align: center; outline: none; margin-bottom: 15px; font-family: 'Quicksand', sans-serif; }
     input[type="text"]:focus { border-color: var(--caramel); }
-    .btn {
-      background: linear-gradient(135deg, #b07d4f, #8c5832);
-      color: var(--cream);
-      border: 1px solid rgba(233, 196, 106, 0.3);
-      padding: 13px 26px;
-      border-radius: 50px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s;
-      font-family: 'Quicksand', sans-serif;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
-    }
-    .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 25px rgba(176, 125, 79, 0.4);
-    }
+    .btn { background: linear-gradient(135deg, #b07d4f, #8c5832); color: var(--cream); border: 1px solid rgba(233, 196, 106, 0.3); padding: 13px 26px; border-radius: 50px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; font-family: 'Quicksand', sans-serif; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45); }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 25px rgba(176, 125, 79, 0.4); }
     .btn:active { transform: scale(0.96); }
-    #error-msg {
-      color: #e6b88a;
-      font-size: 0.9rem;
-      margin-top: 12px;
-      min-height: 20px;
-    }
-    #main-content {
-      display: none;
-      position: relative;
-      z-index: 2;
-      max-width: 650px;
-      width: 100%;
-      flex-direction: column;
-      gap: 28px;
-      padding: 20px 0 60px;
-      animation: fadeIn 1s ease;
-    }
-    .card {
-      background: var(--card-bg);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(212, 163, 115, 0.25);
-      border-radius: 24px;
-      padding: 32px 26px;
-      text-align: center;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
-    }
-    .hero-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.5rem;
-      background: linear-gradient(to right, #f3d5b5, #d4a373);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 8px;
-    }
+    #error-msg { color: #e6b88a; font-size: 0.9rem; margin-top: 12px; min-height: 20px; }
+    #main-content { display: none; position: relative; z-index: 2; max-width: 650px; width: 100%; flex-direction: column; gap: 28px; padding: 20px 0 60px; animation: fadeIn 1s ease; }
+    .card { background: var(--card-bg); backdrop-filter: blur(12px); border: 1px solid rgba(212, 163, 115, 0.25); border-radius: 24px; padding: 32px 26px; text-align: center; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45); }
+    .hero-title { font-family: 'Playfair Display', serif; font-size: 2.5rem; background: linear-gradient(to right, #f3d5b5, #d4a373); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; }
     .subtitle { font-size: 1.1rem; color: #e6ccb2; }
-    .cake-container {
-      margin: 35px auto 20px;
-      position: relative;
-      width: 180px;
-      height: 150px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-    }
-    .candle {
-      width: 14px;
-      height: 45px;
-      background: repeating-linear-gradient(45deg, #fdf6ee, #fdf6ee 6px, #b07d4f 6px, #b07d4f 12px);
-      border-radius: 4px 4px 0 0;
-      position: relative;
-      z-index: 3;
-    }
-    .flame {
-      width: 18px;
-      height: 26px;
-      background: radial-gradient(circle at 50% 80%, #fff, #ffd166 50%, #e07a16 90%);
-      border-radius: 50% 50% 35% 35%;
-      position: absolute;
-      top: -28px;
-      left: -2px;
-      box-shadow: 0 0 20px #ffd166, 0 0 40px #e07a16;
-      animation: flicker 0.15s infinite alternate;
-      transition: opacity 0.4s ease, transform 0.4s ease;
-    }
+    .cake-container { margin: 35px auto 20px; position: relative; width: 180px; height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+    .candle { width: 14px; height: 45px; background: repeating-linear-gradient(45deg, #fdf6ee, #fdf6ee 6px, #b07d4f 6px, #b07d4f 12px); border-radius: 4px 4px 0 0; position: relative; z-index: 3; }
+    .flame { width: 18px; height: 26px; background: radial-gradient(circle at 50% 80%, #fff, #ffd166 50%, #e07a16 90%); border-radius: 50% 50% 35% 35%; position: absolute; top: -28px; left: -2px; box-shadow: 0 0 20px #ffd166, 0 0 40px #e07a16; animation: flicker 0.15s infinite alternate; transition: opacity 0.4s ease, transform 0.4s ease; }
     .flame.out { opacity: 0; transform: scale(0); }
-    .cake-top {
-      width: 140px;
-      height: 45px;
-      background: #6f4518;
-      border-radius: 16px 16px 4px 4px;
-      position: relative;
-      box-shadow: inset 0 -6px 0 #583101;
-    }
-    .frosting {
-      position: absolute;
-      top: 0;
-      width: 100%;
-      height: 16px;
-      background: #f3d5b5;
-      border-radius: 16px 16px 10px 10px;
-    }
-    .cake-bottom {
-      width: 175px;
-      height: 55px;
-      background: #8b5a2b;
-      border-radius: 12px 12px 18px 18px;
-      box-shadow: inset 0 -8px 0 #6f4518, 0 10px 20px rgba(0,0,0,0.5);
-    }
-    #wish-reveal {
-      display: none;
-      margin-top: 22px;
-      padding: 18px;
-      background: rgba(212, 163, 115, 0.14);
-      border-radius: 16px;
-      border: 1px dashed var(--caramel);
-      line-height: 1.65;
-      font-size: 1.05rem;
-      color: var(--cream);
-      animation: popIn 0.6s ease;
-    }
-    .section-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.65rem;
-      color: #f3d5b5;
-      margin-bottom: 10px;
-    }
-    .hug-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-    }
+    .cake-top { width: 140px; height: 45px; background: #6f4518; border-radius: 16px 16px 4px 4px; position: relative; box-shadow: inset 0 -6px 0 #583101; }
+    .frosting { position: absolute; top: 0; width: 100%; height: 16px; background: #f3d5b5; border-radius: 16px 16px 10px 10px; }
+    .cake-bottom { width: 175px; height: 55px; background: #8b5a2b; border-radius: 12px 12px 18px 18px; box-shadow: inset 0 -8px 0 #6f4518, 0 10px 20px rgba(0,0,0,0.5); }
+    #wish-reveal { display: none; margin-top: 22px; padding: 18px; background: rgba(212, 163, 115, 0.14); border-radius: 16px; border: 1px dashed var(--caramel); line-height: 1.65; font-size: 1.05rem; color: var(--cream); animation: popIn 0.6s ease; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: 1.65rem; color: #f3d5b5; margin-bottom: 10px; }
+    .hug-box { display: flex; flex-direction: column; align-items: center; gap: 14px; }
     .hug-counter { font-size: 1.15rem; color: #e6ccb2; font-weight: 700; }
-    .css-heart {
-      position: fixed;
-      width: 18px;
-      height: 18px;
-      background: #d4a373;
-      transform: rotate(-45deg);
-      pointer-events: none;
-      animation: floatUp 2.2s ease-out forwards;
-      z-index: 99;
-      box-shadow: 0 0 12px rgba(212, 163, 115, 0.8);
-    }
-    .css-heart::before, .css-heart::after {
-      content: "";
-      position: absolute;
-      width: 18px;
-      height: 18px;
-      background: #d4a373;
-      border-radius: 50%;
-    }
+    .css-heart { position: fixed; width: 18px; height: 18px; background: #d4a373; transform: rotate(-45deg); pointer-events: none; animation: floatUp 2.2s ease-out forwards; z-index: 99; box-shadow: 0 0 12px rgba(212, 163, 115, 0.8); }
+    .css-heart::before, .css-heart::after { content: ""; position: absolute; width: 18px; height: 18px; background: #d4a373; border-radius: 50%; }
     .css-heart::before { top: -9px; left: 0; }
     .css-heart::after { top: 0; left: 9px; }
-    @keyframes flicker {
-      0% { transform: scale(1) rotate(-2deg); }
-      100% { transform: scale(1.08) rotate(2deg); }
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(15px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes popIn {
-      0% { opacity: 0; transform: scale(0.9); }
-      100% { opacity: 1; transform: scale(1); }
-    }
-    @keyframes floatUp {
-      0% { opacity: 1; transform: translateY(0) rotate(-45deg) scale(0.8); }
-      100% { opacity: 0; transform: translateY(-180px) rotate(-45deg) scale(1.4); }
-    }
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-8px); }
-      75% { transform: translateX(8px); }
-    }
+    @keyframes flicker { 0% { transform: scale(1) rotate(-2deg); } 100% { transform: scale(1.08) rotate(2deg); } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes popIn { 0% { opacity: 0; transform: scale(0.9); } 100% { opacity: 1; transform: scale(1); } }
+    @keyframes floatUp { 0% { opacity: 1; transform: translateY(0) rotate(-45deg) scale(0.8); } 100% { opacity: 0; transform: translateY(-180px) rotate(-45deg) scale(1.4); } }
+    @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
     .shake { animation: shake 0.3s ease; }
   </style>
 </head>
-<body>
+
+  <body>
   <canvas class="stars" id="starCanvas"></canvas>
 
   <div id="lock-screen">
@@ -290,9 +89,7 @@
 
   <script>
     const input = document.getElementById("passcode");
-    input.addEventListener("keypress", function(e) {
-      if (e.key === "Enter") checkPasscode();
-    });
+    input.addEventListener("keypress", function(e) { if (e.key === "Enter") checkPasscode(); });
 
     function checkPasscode() {
       const val = input.value.trim().toLowerCase();
@@ -312,3 +109,54 @@
       document.getElementById("flame").classList.add("out");
       document.getElementById("blow-btn").textContent = "Wish Made!";
       document.getElementById("blow-btn").disabled = true;
+      document.getElementById("wish-reveal").style.display = "block";
+      fireConfetti();
+    }
+
+    let hugs = 0;
+    function sendHug(e) {
+      hugs++;
+      document.getElementById("hug-count").textContent = `Hugs sent today: ${hugs}`;
+      for (let i = 0; i < 6; i++) {
+        const heart = document.createElement("div");
+        heart.className = "css-heart";
+        heart.style.left = (e.clientX + (Math.random() - 0.5) * 120) + "px";
+        heart.style.top = (e.clientY - 20) + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 2200);
+      }
+    }
+
+    function fireConfetti() {
+      if (typeof confetti === "function") {
+        confetti({
+          particleCount: 90,
+          spread: 75,
+          origin: { y: 0.6 },
+          colors: ['#d4a373', '#f3d5b5', '#b07d4f', '#e9c46a', '#ffffff']
+        });
+      }
+    }
+
+    const canvas = document.getElementById("starCanvas");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const stars = Array.from({ length: 65 }, () => ({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: Math.random() * 1.8 + 0.5, alpha: Math.random() }));
+    function drawStars() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      stars.forEach(s => {
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(243, 213, 181, ${s.alpha})`;
+        ctx.fill();
+        s.alpha += (Math.random() - 0.5) * 0.04;
+        if (s.alpha < 0.1) s.alpha = 0.1;
+        if (s.alpha > 0.9) s.alpha = 0.9;
+      });
+      requestAnimationFrame(drawStars);
+    }
+    drawStars();
+  </script>
+</body>
+</html>
